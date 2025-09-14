@@ -1,0 +1,46 @@
+<html>
+    <center>
+<table border="2px">
+<thead>
+    <tr>
+        <th>Id</th>
+        <th>Title</th>
+        <th>Price</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Image</th>
+        <th>Rating</th>
+    </tr>
+</thead>
+<tbody id="records"></tbody>
+</table>
+</center>
+<br><br>
+
+<center><button onclick="getData()">Get Fetch Api Data</button> </center>
+</html>
+<script>
+function getData(){
+let url=`https://fakestoreapi.com/products/1`;
+fetch(url)
+.then((res) => res.json())
+.then((product) =>
+{
+console.log(product);   
+ let output =`
+  <tr>
+  <td>${product.id}</td>
+  <td>${product.title}</td>
+  <td>${product.price}</td>
+  <td>${product.category}</td>
+  <td>${product.description}</td>
+  <td> <img src="${product.image}" width="80" /> </td>
+  <td>${product.rating.rate} ${product.rating.count} reviews</td>
+ </tr>
+`;
+document.getElementById("records").innerHTML= output;
+});
+
+
+}
+</script>
